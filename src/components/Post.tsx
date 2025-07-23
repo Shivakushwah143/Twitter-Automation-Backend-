@@ -12,8 +12,8 @@ export default function Post({ imageUrl, name, followers, time, title }: PostPro
 
     return (
         <>
-            <div className="flex justify-center items-center h-72 bg-gray-500">
-                <div className="p-2 gap-2 items-center bg-white rounded-xl h-48 max-w-96 shadow-md">
+            <div className="">
+                <div className="p-2 gap-2 items-center rounded-md bg-white  h-48  max-w-96 shadow-md">
 
                     <div className="flex  m-2 gap-2 items-center">
                         <img

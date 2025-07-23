@@ -560,7 +560,7 @@ const App = () => {
   ];
   return (
     <>
-      <div className=''>
+      <div className='grid grid-cols-1 h-screen md:grid-cols-2 gap-4 p-4 xl:grid-cols-4  bg-gray-500'>
         {
           posts.map((post) => (
             <Post
