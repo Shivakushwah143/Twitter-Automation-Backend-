@@ -522,14 +522,57 @@ import Post from './components/Post'
 //   )
 // }
 
-import post from './components/Post'
+
 const App = () => {
+  const posts = [
+    {
+      id: 1,
+      name: "shiva",
+      imageUrl: "https://plus.unsplash.com/premium_photo-1689298475447-e867da043066?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEzfHx8ZW58MHx8fHx8",
+      time: "2min",
+      followers: "20 followers",
+      title: "How to make this component more generic and does it look good?",
+    },
+    {
+      id: 2,
+      name: "anisha",
+      imageUrl: "https://plus.unsplash.com/premium_photo-1661395149583-9e52d8f1f831?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDIyfHx8ZW58MHx8fHx8",
+      time: "5min",
+      followers: "219 followers",
+      title: "anisha: How to make this component more generic? omponent more generic and does it look ",
+    },
+    {
+      id: 3,
+      name: "sanjana",
+      imageUrl: "https://plus.unsplash.com/premium_photo-1692441578349-5d1d81450d5e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDQ1fHx8ZW58MHx8fHx8",
+
+      followers: "5 followers",
+      title: "sanjana: Does this look good? omponent more generic and does it look ",
+    },
+    {
+      id: 4,
+      name: "khusbyu",
+      imageUrl: "https://plus.unsplash.com/premium_photo-1692439063134-6abb6df786b1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDg1fHx8ZW58MHx8fHx8",
+
+      followers: "3 followers",
+      title: "khusbu: Does this look good? omponent more generic and does it look ",
+    },
+  ];
   return (
     <>
-      <div className='bg-gray-600 h-screen'>
-        <Post name={"shiva"} imageaUrl={"https://plus.unsplash.com/premium_photo-1689298475447-e867da043066?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEzfHx8ZW58MHx8fHx8"} time={"2min"} Followers={"20followers"} title={"How to make this component more generic and does it look good? yha she is lookg more good sould she can me my friend"} />
-        <Post name={"anisha"} imageaUrl={"https://plus.unsplash.com/premium_photo-1661395149583-9e52d8f1f831?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDIyfHx8ZW58MHx8fHx8"} time={"5min"} Followers={"219followers"} title={"anisha How to make this component more generic and does it look good? yha she is lookg more good sould she can me my friend"} />
-        <Post name={"sanjana"} imageaUrl={"https://plus.unsplash.com/premium_photo-1692441578349-5d1d81450d5e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDQ1fHx8ZW58MHx8fHx8"} time={"5min"} Followers={"5followers"} title={" sanajana How to make this component more generic and does it look good? yha she is lookg more good sould she can me my friend"} />
+      <div className=''>
+        {
+          posts.map((post) => (
+            <Post
+              key={post.id}
+              imageUrl={post.imageUrl}
+              name={post.name}
+              title={post.title}
+              time={post.time}
+              followers={post.followers}
+            />
+          ))
+        }
       </div>
     </>
   )
