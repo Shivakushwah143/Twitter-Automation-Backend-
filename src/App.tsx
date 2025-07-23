@@ -532,6 +532,7 @@ const App = () => {
       time: "2min",
       followers: "20 followers",
       title: "How to make this component more generic and does it look good?",
+      mainImg: "https://plus.unsplash.com/premium_photo-1692439063134-6abb6df786b1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDg1fHx8ZW58MHx8fHx8"
     },
     {
       id: 2,
@@ -540,6 +541,7 @@ const App = () => {
       time: "5min",
       followers: "219 followers",
       title: "anisha: How to make this component more generic? omponent more generic and does it look ",
+      mainImg: "https://plus.unsplash.com/premium_photo-1692441526946-3a72c3e3ec2f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDJ8fHxlbnwwfHx8fHw%3D"
     },
     {
       id: 3,
@@ -548,6 +550,7 @@ const App = () => {
 
       followers: "5 followers",
       title: "sanjana: Does this look good? omponent more generic and does it look ",
+      mainImg:"https://plus.unsplash.com/premium_photo-1661423890404-72d55a5b854a?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     },
     {
       id: 4,
@@ -556,6 +559,7 @@ const App = () => {
 
       followers: "3 followers",
       title: "khusbu: Does this look good? omponent more generic and does it look ",
+      mainImg:"https://plus.unsplash.com/premium_photo-1692441578458-8195a5edfd50?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDN8fHxlbnwwfHx8fHw%3D"
     },
   ];
   return (
@@ -570,6 +574,7 @@ const App = () => {
               title={post.title}
               time={post.time}
               followers={post.followers}
+              mainImg={post.mainImg}
             />
           ))
         }

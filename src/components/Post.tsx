@@ -1,38 +1,35 @@
 
-interface PostProps {
-    id?: number;
-    name: string;
-    imageUrl: string;
-    followers: string;
-    time?: string;
-    title: string;
-}
-
-export default function Post({ imageUrl, name, followers, time, title }: PostProps) {
-
-    return (
-        <>
-            <div className="">
-                <div className="p-2 gap-2 items-center rounded-md bg-white  h-48  max-w-96 shadow-md">
-
-                    <div className="flex  m-2 gap-2 items-center">
-                        <img
-                            src={imageUrl}
-                            alt="Profile"
-                            className="h-20 w-20 rounded-full"
-                        />
-                        <div>
-                            <h2 className="font-semibold">{name}</h2>
-                            <p>{followers}</p>
-                            <p>{time || 'just now'}</p>
-                        </div>
-                    </div>
-                    <div>
-                        <p className="font-semibold ">{title}</p>
-                    </div>
-                </div>
+export default function Post({ imageUrl, mainImg, name, followers, time, title }: PostProps) {
+  return (
+    <div className="max-w-md mx-auto my-4">
+      <div className="p-4 bg-white rounded-lg shadow-md">
+       
+        <div className="flex items-center gap-3 mb-3">
+          <img
+            src={imageUrl}
+            alt="Profile"
+            className="h-12 w-12 rounded-full object-cover"
+          />
+          <div>
+            <h2 className="font-semibold text-lg">{name}</h2>
+            <div className="flex gap-2 text-sm text-gray-600">
+              <span>{followers}</span>
+              <span>•</span>
+              <span>{time || 'just now'}</span>
             </div>
+          </div>
+        </div>
 
-        </>
-    )
+        <p className="font-medium mb-3">{title}</p>
+
+        <div className="overflow-hidden rounded-lg">
+          <img 
+            src={mainImg} 
+            alt="Post content" 
+            className="w-full h-auto max-h-96 object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  );
 }
