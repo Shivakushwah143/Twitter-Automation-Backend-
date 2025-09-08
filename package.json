@@ -29,5 +29,18 @@
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.35.1",
     "vite": "^7.0.4"
-  }
+  },
+  "description": "```bash\r # Initialize project\r mkdir personal-ai-chatbot\r cd personal-ai-chatbot\r npm init -y",
+  "main": "eslint.config.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shivakushwah143/what_i_am_learning.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Shivakushwah143/what_i_am_learning/issues"
+  },
+  "homepage": "https://github.com/Shivakushwah143/what_i_am_learning#readme"
 }

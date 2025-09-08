@@ -523,64 +523,1590 @@ import Post from './components/Post'
 // }
 
 
-const App = () => {
-  const posts = [
+// const App = () => {
+//   const posts = [
+//     {
+//       id: 1,
+//       name: "shiva",
+//       imageUrl: "https://plus.unsplash.com/premium_photo-1689298475447-e867da043066?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEzfHx8ZW58MHx8fHx8",
+//       time: "2min",
+//       followers: "20 followers",
+//       title: "How to make this component more generic and does it look good?",
+//       mainImg: "https://plus.unsplash.com/premium_photo-1692439063134-6abb6df786b1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDg1fHx8ZW58MHx8fHx8"
+//     },
+//     {
+//       id: 2,
+//       name: "anisha",
+//       imageUrl: "https://plus.unsplash.com/premium_photo-1661395149583-9e52d8f1f831?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDIyfHx8ZW58MHx8fHx8",
+//       time: "5min",
+//       followers: "219 followers",
+//       title: "anisha: How to make this component more generic? omponent more generic and does it look ",
+//       mainImg: "https://plus.unsplash.com/premium_photo-1692441526946-3a72c3e3ec2f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDJ8fHxlbnwwfHx8fHw%3D"
+//     },
+//     {
+//       id: 3,
+//       name: "sanjana",
+//       imageUrl: "https://plus.unsplash.com/premium_photo-1692441578349-5d1d81450d5e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDQ1fHx8ZW58MHx8fHx8",
+
+//       followers: "5 followers",
+//       title: "sanjana: Does this look good? omponent more generic and does it look ",
+//       mainImg:"https://plus.unsplash.com/premium_photo-1661423890404-72d55a5b854a?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+//     },
+//     {
+//       id: 4,
+//       name: "khusbyu",
+//       imageUrl: "https://plus.unsplash.com/premium_photo-1692439063134-6abb6df786b1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDg1fHx8ZW58MHx8fHx8",
+
+//       followers: "3 followers",
+//       title: "khusbu: Does this look good? omponent more generic and does it look ",
+//       mainImg:"https://plus.unsplash.com/premium_photo-1692441578458-8195a5edfd50?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDN8fHxlbnwwfHx8fHw%3D"
+//     },
+//   ];
+//   return (
+//     <>
+//       <div className='grid grid-cols-1 h-screen md:grid-cols-2 gap-4 p-4 xl:grid-cols-4  bg-gray-500'>
+//         {
+//           posts.map((post) => (
+//             <Post
+//               key={post.id}
+//               imageUrl={post.imageUrl}
+//               name={post.name}
+//               title={post.title}
+//               time={post.time}
+//               followers={post.followers}
+//               mainImg={post.mainImg}
+//             />
+//           ))
+//         }
+//       </div>
+//     </>
+//   )
+// }
+
+// export default App
+
+// import React, { useState, useEffect } from 'react';
+// import { ShoppingBag, Heart, Star, Gift, Users, Clock, Shield, ArrowRight, Menu, X, Search, ChevronDown, MapPin, Truck, Phone, Mail, Award, ChevronLeft, ChevronRight, Filter, Grid, List, Percent, Mic } from 'lucide-react';
+
+// const GiftingLandingPage: React.FC = () => {
+//   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+//   const [currentHeroSlide, setCurrentHeroSlide] = useState<number>(0);
+//   const [currentTestimonial, setCurrentTestimonial] = useState<number>(0);
+
+//   // Hero Carousel Data with Unsplash images
+//   const heroSlides = [
+//     {
+//       title: "Birthday Gifts & Plants",
+//       subtitle: "Something for everyone, everything for someone special",
+//       image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=800&h=400&fit=crop",
+//       cta: "Shop Now"
+//     },
+//     {
+//       title: "Fresh Flowers & Bouquets",
+//       subtitle: "Express your feelings with beautiful fresh flowers",
+//       image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&h=400&fit=crop",
+//       cta: "Order Flowers"
+//     },
+//     {
+//       title: "Same Day Delivery",
+//       subtitle: "Get your gifts delivered within hours",
+//       image: "https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=800&h=400&fit=crop",
+//       cta: "Explore"
+//     }
+//   ];
+
+//   // Main Categories matching FNP
+//   const mainCategories = [
+//     {
+//       id: 'birthday',
+//       name: 'Birthday',
+//       image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=150&h=150&fit=crop',
+//       count: '2000+'
+//     },
+//     {
+//       id: 'flowers',
+//       name: 'Flowers',
+//       image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=150&h=150&fit=crop',
+//       count: '1500+'
+//     },
+//     {
+//       id: 'photography',
+//       name: 'Photography',
+//       image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=150&h=150&fit=crop',
+//       count: '500+'
+//     },
+//     {
+//       id: 'same-day',
+//       name: 'Same Day',
+//       image: 'https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=150&h=150&fit=crop',
+//       count: '800+'
+//     },
+//     {
+//       id: 'plants',
+//       name: 'Plants',
+//       image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=150&h=150&fit=crop',
+//       count: '600+'
+//     }
+//   ];
+
+//   // Birthday Gifts That Wow
+//   const birthdayGifts = [
+//     {
+//       name: 'Cakes',
+//       image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&h=200&fit=crop'
+//     },
+//     {
+//       name: 'Flowers',
+//       image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=200&h=200&fit=crop'
+//     },
+//     {
+//       name: 'Personalised',
+//       image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=200&h=200&fit=crop'
+//     },
+//     {
+//       name: 'Experiences',
+//       image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=200&h=200&fit=crop'
+//     }
+//   ];
+
+//   // Popular in Gifting
+//   const popularGifting = [
+//     {
+//       name: 'Get Well Soon',
+//       image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=200&h=200&fit=crop'
+//     },
+//     {
+//       name: 'Midnight Delivery',
+//       image: 'https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=200&h=200&fit=crop'
+//     },
+//     {
+//       name: 'Just Because',
+//       image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=200&h=200&fit=crop'
+//     },
+//     {
+//       name: 'Send Wishes',
+//       image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=200&h=200&fit=crop'
+//     },
+//     {
+//       name: 'Send Love',
+//       image: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=200&h=200&fit=crop'
+//     }
+//   ];
+
+//   // Occasions
+//   const occasions = [
+//     {
+//       name: 'Birthday',
+//       image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=150&h=150&fit=crop'
+//     },
+//     {
+//       name: 'Anniversary',
+//       image: 'https://images.unsplash.com/photo-1511376777868-611b54f68947?w=150&h=150&fit=crop'
+//     },
+//     {
+//       name: 'Love N Romance',
+//       image: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=150&h=150&fit=crop'
+//     },
+//     {
+//       name: 'Congratulations',
+//       image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=150&h=150&fit=crop'
+//     }
+//   ];
+
+//   // Bottom categories
+//   const bottomCategories = [
+//     {
+//       name: 'Plants',
+//       image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=150&h=150&fit=crop'
+//     },
+//     {
+//       name: 'Indoor Plants',
+//       image: 'https://images.unsplash.com/photo-1493934558415-9d19f0b2b4d2?w=150&h=150&fit=crop'
+//     },
+//     {
+//       name: 'Flowering Plants',
+//       image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=150&h=150&fit=crop'
+//     },
+//     {
+//       name: 'Garden Plants',
+//       image: 'https://images.unsplash.com/photo-1565011523534-747a8601f10a?w=150&h=150&fit=crop'
+//     }
+//   ];
+
+//   // Featured Products
+//   const featuredProducts = [
+//     {
+//       id: 1,
+//       name: "Red Roses Bouquet",
+//       price: "₹1,299",
+//       originalPrice: "₹1,699",
+//       rating: 4.8,
+//       reviews: 2456,
+//       image: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=300&h=300&fit=crop",
+//       badge: "Bestseller",
+//       discount: "24% OFF"
+//     },
+//     {
+//       id: 2,
+//       name: "Chocolate Birthday Cake",
+//       price: "₹849",
+//       originalPrice: "₹1,099",
+//       rating: 4.9,
+//       reviews: 1823,
+//       image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300&h=300&fit=crop",
+//       badge: "Top Rated",
+//       discount: "23% OFF"
+//     },
+//     {
+//       id: 3,
+//       name: "Money Plant with Pot",
+//       price: "₹599",
+//       originalPrice: "₹799",
+//       rating: 4.7,
+//       reviews: 987,
+//       image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&h=300&fit=crop",
+//       badge: "New",
+//       discount: "25% OFF"
+//     },
+//     {
+//       id: 4,
+//       name: "Personalized Photo Frame",
+//       price: "₹999",
+//       originalPrice: "₹1,299",
+//       rating: 4.6,
+//       reviews: 1456,
+//       image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=300&h=300&fit=crop",
+//       badge: "Custom",
+//       discount: "23% OFF"
+//     }
+//   ];
+
+//   // Testimonials
+//   const testimonials = [
+//     {
+//       name: "Priya Sharma",
+//       location: "Mumbai",
+//       content: "Amazing service! The flowers were fresh and delivered exactly on time. My mom loved the surprise!",
+//       rating: 5,
+//       avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
+//     },
+//     {
+//       name: "Rajesh Kumar",
+//       location: "Delhi", 
+//       content: "Best cake delivery service. The chocolate cake was absolutely delicious and beautifully decorated!",
+//       rating: 5,
+//       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
+//     },
+//     {
+//       name: "Anita Patel",
+//       location: "Bangalore",
+//       content: "Excellent quality and packaging. The personalized gift was exactly what I wanted!",
+//       rating: 5,
+//       avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
+//     }
+//   ];
+
+//   useEffect(() => {
+//     const heroTimer = setInterval(() => {
+//       setCurrentHeroSlide((prev) => (prev + 1) % heroSlides.length);
+//     }, 5000);
+
+//     const testimonialTimer = setInterval(() => {
+//       setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+//     }, 4000);
+
+//     return () => {
+//       clearInterval(heroTimer);
+//       clearInterval(testimonialTimer);
+//     };
+//   }, []);
+
+//   return (
+//     <div className="min-h-screen bg-gray-50">
+//       {/* Top Bar */}
+//       <div className="bg-green-700 text-white py-2">
+//         <div className="max-w-7xl mx-auto px-4 text-center text-sm">
+//           <span className="font-medium">🚚 Same Day Delivery Available | Call: 1800-266-0123</span>
+//         </div>
+//       </div>
+
+//       {/* Header */}
+//       <header className="bg-white shadow-sm sticky top-0 z-50">
+//         <div className="max-w-7xl mx-auto px-4 py-4">
+//           {/* Logo */}
+//           <div className="flex items-center justify-between mb-4">
+//             <div className="flex items-center">
+//               <Gift className="h-8 w-8 text-green-400" />
+//               <span className="ml-2 text-2xl font-bold text-green-700">QuickWish</span>
+//             </div>
+//             <div className="flex items-center space-x-4">
+//               <Heart className="h-6 w-6 text-gray-600" />
+//               <div className="relative">
+//                 <ShoppingBag className="h-6 w-6 text-gray-600" />
+//                 <span className="absolute -top-2 -right-2 bg-red-700 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+//               </div>
+//               <Menu className="h-6 w-6 text-gray-600" />
+//             </div>
+//           </div>
+
+//           {/* Search Bar */}
+//           <div className="relative mb-4">
+//             <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+//             <input
+//               type="text"
+//               placeholder="Sending good luck plants or ..."
+//               className="w-full pl-10 pr-12 py-3 bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400"
+//             />
+//             <Mic className="absolute right-3 top-3 h-5 w-5 text-gray-400" />
+//           </div>
+//         </div>
+//       </header>
+
+//       {/* Hero Carousel */}
+//       <section className="relative">
+//         <div className="flex overflow-hidden">
+//           <div className="w-full flex-shrink-0">
+//             <img
+//               src={heroSlides[currentHeroSlide].image}
+//               alt="Hero"
+//               className="w-full h-48 object-cover"
+//             />
+//             <div className="absolute inset-0 bg-black/30 flex items-end">
+//               <div className="p-4 text-white">
+//                 <h2 className="text-xl font-bold mb-1">{heroSlides[currentHeroSlide].title}</h2>
+//                 <p className="text-sm opacity-90">{heroSlides[currentHeroSlide].subtitle}</p>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+        
+//         {/* Slide Indicators */}
+//         <div className="absolute bottom-4 right-4 flex space-x-1">
+//           {heroSlides.map((_, index) => (
+//             <div
+//               key={index}
+//               className={`w-2 h-2 rounded-full ${currentHeroSlide === index ? 'bg-white' : 'bg-white/50'}`}
+//             />
+//           ))}
+//         </div>
+//       </section>
+
+//       {/* Main Categories */}
+//       <section className="bg-white py-4 px-4">
+//         <div className="flex space-x-4 overflow-x-auto pb-2">
+//           {mainCategories.map((category) => (
+//             <div key={category.id} className="flex-shrink-0 text-center">
+//               <div className="w-16 h-16 rounded-full overflow-hidden mb-2 mx-auto border-2 border-pink-100">
+//                 <img 
+//                   src={category.image} 
+//                   alt={category.name}
+//                   className="w-full h-full object-cover"
+//                 />
+//               </div>
+//               <span className="text-xs font-medium text-gray-700 block">{category.name}</span>
+//             </div>
+//           ))}
+//           <div className="flex-shrink-0 text-center">
+//             <div className="w-16 h-16 rounded-full bg-red-700 flex items-center justify-center mb-2 mx-auto">
+//               <span className="text-white text-sm font-bold">FNP</span>
+//             </div>
+//             <span className="text-xs font-medium text-gray-700 block">More</span>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* Birthday Gifts That Wow */}
+//       <section className="bg-white py-6 px-4 mt-2">
+//         <h2 className="text-lg font-bold text-gray-900 mb-4">Birthday Gifts That Wow</h2>
+//         <div className="grid grid-cols-4 gap-3">
+//           {birthdayGifts.map((gift, index) => (
+//             <div key={index} className="text-center">
+//               <div className="w-full aspect-square rounded-lg overflow-hidden mb-2">
+//                 <img 
+//                   src={gift.image} 
+//                   alt={gift.name}
+//                   className="w-full h-full object-cover"
+//                 />
+//               </div>
+//               <span className="text-sm font-medium text-gray-700">{gift.name}</span>
+//             </div>
+//           ))}
+//         </div>
+//       </section>
+
+//       {/* Popular in Gifting */}
+//       <section className="bg-white py-6 px-4 mt-2">
+//         <h2 className="text-lg font-bold text-gray-900 mb-4">Popular In Gifting</h2>
+//         <div className="flex space-x-3 overflow-x-auto pb-2">
+//           {popularGifting.map((item, index) => (
+//             <div key={index} className="flex-shrink-0 text-center w-20">
+//               <div className="w-16 h-16 rounded-full overflow-hidden mb-2 mx-auto">
+//                 <img 
+//                   src={item.image} 
+//                   alt={item.name}
+//                   className="w-full h-full object-cover"
+//                 />
+//               </div>
+//               <span className="text-xs font-medium text-gray-700 block leading-tight">{item.name}</span>
+//             </div>
+//           ))}
+//         </div>
+//       </section>
+
+//       {/* Tailored For Your Occasions */}
+//       <section className="bg-white py-6 px-4 mt-2">
+//         <h2 className="text-lg font-bold text-gray-900 mb-4">Tailored For Your Occasions</h2>
+//         <div className="grid grid-cols-4 gap-3 mb-4">
+//           {occasions.map((occasion, index) => (
+//             <div key={index} className="text-center">
+//               <div className="w-full aspect-square rounded-lg overflow-hidden mb-2">
+//                 <img 
+//                   src={occasion.image} 
+//                   alt={occasion.name}
+//                   className="w-full h-full object-cover"
+//                 />
+//               </div>
+//               <span className="text-xs font-medium text-gray-700">{occasion.name}</span>
+//             </div>
+//           ))}
+//         </div>
+        
+//         <div className="grid grid-cols-4 gap-3">
+//           {bottomCategories.map((category, index) => (
+//             <div key={index} className="text-center">
+//               <div className="w-full aspect-square rounded-lg overflow-hidden mb-2">
+//                 <img 
+//                   src={category.image} 
+//                   alt={category.name}
+//                   className="w-full h-full object-cover"
+//                 />
+//               </div>
+//               <span className="text-xs font-medium text-gray-700">{category.name}</span>
+//             </div>
+//           ))}
+//         </div>
+//       </section>
+
+//       {/* Featured Products */}
+//       <section className="bg-white py-6 px-4 mt-2">
+//         <h2 className="text-lg font-bold text-gray-900 mb-4">Trending Products</h2>
+//         <div className="grid grid-cols-2 gap-4">
+//           {featuredProducts.map((product) => (
+//             <div key={product.id} className="bg-gray-50 rounded-lg overflow-hidden">
+//               <div className="relative">
+//                 <img 
+//                   src={product.image} 
+//                   alt={product.name}
+//                   className="w-full h-32 object-cover"
+//                 />
+//                 <div className="absolute top-2 left-2">
+//                   <span className="bg-red-500 text-white px-2 py-1 rounded text-xs font-medium">
+//                     {product.badge}
+//                   </span>
+//                 </div>
+//                 <div className="absolute top-2 right-2">
+//                   <span className="bg-green-500 text-white px-2 py-1 rounded text-xs font-medium">
+//                     {product.discount}
+//                   </span>
+//                 </div>
+//               </div>
+              
+//               <div className="p-3">
+//                 <h3 className="font-medium text-gray-900 text-sm mb-1">{product.name}</h3>
+                
+//                 <div className="flex items-center mb-2">
+//                   <div className="flex items-center">
+//                     {[...Array(5)].map((_, i) => (
+//                       <Star
+//                         key={i}
+//                         className={`h-3 w-3 ${
+//                           i < Math.floor(product.rating)
+//                             ? 'text-black fill-current'
+//                             : 'text-gray-300'
+//                         }`}
+//                       />
+//                     ))}
+//                   </div>
+//                   <span className="text-xs text-gray-600 ml-1">({product.reviews})</span>
+//                 </div>
+                
+//                 <div className="flex items-center justify-between">
+//                   <div>
+//                     <span className="text-lg font-bold text-green-700">{product.price}</span>
+//                     <span className="text-xs text-gray-500 line-through ml-1">{product.originalPrice}</span>
+//                   </div>
+//                   <button className="bg-red-700 text-white px-3 py-1 rounded text-xs font-medium">
+//                     Add
+//                   </button>
+//                 </div>
+//               </div>
+//             </div>
+//           ))}
+//         </div>
+//       </section>
+
+//       {/* Customer Reviews */}
+//       <section className="bg-white py-6 px-4 mt-2">
+//         <h2 className="text-lg font-bold text-gray-900 mb-4">What Our Customers Say</h2>
+//         <div className="bg-pink-50 rounded-lg p-4">
+//           <div className="flex items-center mb-3">
+//             <img
+//               src={testimonials[currentTestimonial].avatar}
+//               alt={testimonials[currentTestimonial].name}
+//               className="w-12 h-12 rounded-full object-cover mr-3"
+//             />
+//             <div>
+//               <div className="font-medium text-gray-900">{testimonials[currentTestimonial].name}</div>
+//               <div className="text-sm text-gray-600">{testimonials[currentTestimonial].location}</div>
+//             </div>
+//           </div>
+          
+//           <div className="flex items-center mb-2">
+//             {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
+//               <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
+//             ))}
+//           </div>
+          
+//           <p className="text-sm text-gray-700 italic">"{testimonials[currentTestimonial].content}"</p>
+//         </div>
+//       </section>
+
+//       {/* Services */}
+//       <section className="bg-white py-6 px-4 mt-2">
+//         <div className="grid grid-cols-2 gap-4">
+//           <div className="text-center p-4 bg-pink-50 rounded-lg">
+//             <Truck className="h-8 w-8 text-yellow-400 mx-auto mb-2" />
+//             <h3 className="font-medium text-gray-900 mb-1">Same Day Delivery</h3>
+//             <p className="text-xs text-gray-600">Available in 400+ cities</p>
+//           </div>
+          
+//           <div className="text-center p-4 bg-pink-50 rounded-lg">
+//             <Clock className="h-8 w-8 text-yellow-400 mx-auto mb-2" />
+//             <h3 className="font-medium text-gray-900 mb-1">Midnight Delivery</h3>
+//             <p className="text-xs text-gray-600">Make it extra special</p>
+//           </div>
+          
+//           <div className="text-center p-4 bg-pink-50 rounded-lg">
+//             <Shield className="h-8 w-8 text-yellow-400 mx-auto mb-2" />
+//             <h3 className="font-medium text-gray-900 mb-1">100% Safe</h3>
+//             <p className="text-xs text-gray-600">Secure payments</p>
+//           </div>
+          
+//           <div className="text-center p-4 bg-pink-50 rounded-lg">
+//             <Award className="h-8 w-8 text-yellow-400 mx-auto mb-2" />
+//             <h3 className="font-medium text-gray-900 mb-1">Quality Assured</h3>
+//             <p className="text-xs text-gray-600">Premium products</p>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* Newsletter */}
+//       <section className="bg-red-700 text-white py-8 px-4 mt-2">
+//         <div className="text-center">
+//           <h2 className="text-xl font-bold mb-2">Stay Updated</h2>
+//           <p className="text-pink-100 mb-4">Get exclusive offers and gift ideas</p>
+          
+//           <div className="flex gap-2 max-w-sm mx-auto bg-amber-400 ">
+//             <input
+//               type="email"
+//               placeholder="Enter your email"
+//               className="flex-1 px-3 py-2 rounded text-black text-xl"
+//             />
+//             <button className="bg-white text-black px-4 py-2 rounded font-medium text-sm">
+//               Subscribe
+//             </button>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* Footer */}
+//       <footer className="bg-gray-900 text-white py-8 px-4">
+//         <div className="max-w-7xl mx-auto">
+//           <div className="grid grid-cols-2 gap-6 mb-6">
+//             <div>
+//               <h3 className="text-lg font-bold mb-3 text-pink-400">FNP</h3>
+//               <p className="text-gray-400 text-sm mb-4">
+//                 India's largest gifting platform, spreading happiness since 1994.
+//               </p>
+//               <div className="flex space-x-3">
+//                 <div className="w-8 h-8 bg-red-700 rounded-full flex items-center justify-center">
+//                   <span className="text-xs font-bold">f</span>
+//                 </div>
+//                 <div className="w-8 h-8 bg-red-700 rounded-full flex items-center justify-center">
+//                   <span className="text-xs font-bold">t</span>
+//                 </div>
+//                 <div className="w-8 h-8 bg-red-700 rounded-full flex items-center justify-center">
+//                   <span className="text-xs font-bold">i</span>
+//                 </div>
+//               </div>
+//             </div>
+
+//             <div>
+//               <h4 className="text-sm font-semibold mb-3 text-pink-400">Quick Links</h4>
+//               <ul className="space-y-2 text-sm text-gray-400">
+//                 <li><a href="#" className="hover:text-white">About Us</a></li>
+//                 <li><a href="#" className="hover:text-white">Contact</a></li>
+//                 <li><a href="#" className="hover:text-white">Track Order</a></li>
+//                 <li><a href="#" className="hover:text-white">Help & FAQ</a></li>
+//               </ul>
+//             </div>
+//           </div>
+
+//           <div className="border-t border-gray-800 pt-4">
+//             <div className="flex justify-between items-center">
+//               <div className="flex space-x-4 text-xs">
+//                 <span className="text-gray-400">📞 1800-266-0123</span>
+//                 <span className="text-gray-400">✉️ care@fnp.com</span>
+//               </div>
+              
+//               <div className="flex space-x-2">
+//                 <div className="bg-white px-2 py-1 rounded text-xs text-gray-900 font-bold">VISA</div>
+//                 <div className="bg-white px-2 py-1 rounded text-xs text-gray-900 font-bold">UPI</div>
+//               </div>
+//             </div>
+            
+//             <div className="text-center text-xs text-gray-400 mt-4">
+//               © 2025 FNP. All rights reserved. Made with ❤️ in India
+//             </div>
+//           </div>
+//         </div>
+//       </footer>
+//     </div>
+//   );
+// };
+
+// export default GiftingLandingPage;
+
+
+import React, { useState, useEffect } from 'react';
+import { ShoppingBag, Heart, Star, Gift, Users, Clock, Shield, ArrowRight, Menu, X, Search, ChevronDown, MapPin, Truck, Phone, Mail, Award, ChevronLeft, ChevronRight, Filter, Grid, List, Percent, Mic } from 'lucide-react';
+
+const GiftingLandingPage: React.FC = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const [currentHeroSlide, setCurrentHeroSlide] = useState<number>(0);
+  const [currentTestimonial, setCurrentTestimonial] = useState<number>(0);
+
+  // Hero Carousel Data with Unsplash images
+  const heroSlides = [
+    {
+      title: "Birthday Gifts & Plants",
+      subtitle: "Something for everyone, everything for someone special",
+      image: "https://www.fnp.com/assets/images/custom/new-home-2025/hero-banners/Birthday_banner_Desk-16-06-2025.jpg",
+      cta: "Shop Now"
+    },
+    {
+      title: "Fresh Flowers & Bouquets",
+      subtitle: "Express your feelings with beautiful fresh flowers",
+      image: "https://www.fnp.com/assets/images/custom/new-home-2025/hero-banners/Flowers_Banner_Desk_9.jpg",
+      cta: "Order Flowers"
+    },
+    {
+      title: "Same Day Delivery",
+      subtitle: "Get your gifts delivered within hours",
+      image: "https://www.fnp.com/assets/images/custom/new-home-2025/hero-banners/Photography_Day_Desk-16-08-2025.jpg",
+      cta: "Explore"
+    }
+  ];
+
+  // Main Categories matching FNP
+  const mainCategories = [
+    {
+      id: 'birthday',
+      name: 'Birthday',
+      image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=150&h=150&fit=crop',
+      count: '2000+'
+    },
+    {
+      id: 'flowers',
+      name: 'Flowers',
+      image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=150&h=150&fit=crop',
+      count: '1500+'
+    },
+    {
+      id: 'photography',
+      name: 'Photography',
+      image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=150&h=150&fit=crop',
+      count: '500+'
+    },
+    {
+      id: 'same-day',
+      name: 'Same Day',
+      image: 'https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=150&h=150&fit=crop',
+      count: '800+'
+    },
+    {
+      id: 'plants',
+      name: 'Plants',
+      image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=150&h=150&fit=crop',
+      count: '600+'
+    }
+  ];
+
+  // For Every Relationship Categories
+  const relationshipCategories = [
+    {
+      name: 'Me',
+      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face'
+    },
+    {
+      name: 'Women',
+      image: 'https://www.fnp.com/assets/images/custom/new-home-2025/relationship/Women_170125.jpg'
+    },
+    {
+      name: 'Kid',
+      image: 'https://www.fnp.com/assets/images/custom/new-home-2025/relationship/Kids_170125.jpg'
+    },
+    {
+      name: 'GirlFriend',
+      image: 'https://www.fnp.com/assets/images/custom/new-home-2025/relationship/girlfriend_170125.jpg'
+    },
+    {
+      name: 'Friends',
+      image: 'https://www.fnp.com/gifts/for-friend-lp?promo=desk_hp_row_12_relation_friends'
+    },
+    {
+      name: 'Girl',
+      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face'
+    },
+    {
+      name: 'Boy',
+      image: 'https://www.fnp.com/assets/images/custom/new-home-2025/relationship/boyfriend_170125.jpg'
+    },
+    {
+      name: 'Wife',
+      image: 'https://www.fnp.com/assets/images/custom/new-home-2025/relationship/wife_170125.jpg'
+    },
+    {
+      name: 'Husband',
+      image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop&crop=face'
+    }
+  ];
+
+  // Bakery-Fresh Cakes
+  const cakeCategories = [
+    {
+      name: 'Chocolate Cake',
+      image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Butterscotch',
+      image: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Luxe Cakes',
+      image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Fresh Cream',
+      image: 'https://images.unsplash.com/photo-1571115764595-644a1f56a55c?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Designer Cakes',
+      image: 'https://images.unsplash.com/photo-1557925923-cd4648e211a0?w=120&h=120&fit=crop'
+    }
+  ];
+
+  // Personalise Your Moments
+  const personalizedGifts = [
+    {
+      name: 'Jewellery',
+      image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Name Signs',
+      image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Mugs',
+      image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Cushions',
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Flower Vases',
+      image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Sippers',
+      image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=120&h=120&fit=crop'
+    }
+  ];
+
+  // Plants For Every Vibe
+  const plantCategories = [
+    {
+      name: 'New Plants',
+      image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Indoor Plants',
+      image: 'https://images.unsplash.com/photo-1493934558415-9d19f0b2b4d2?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Money Plants',
+      image: 'https://images.unsplash.com/photo-1509423350716-97f2360af0e4?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Lucky Bamboo',
+      image: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Peace Lily',
+      image: 'https://images.unsplash.com/photo-1565011523534-747a8601f10a?w=120&h=120&fit=crop'
+    }
+  ];
+
+  // Same Day Surprises
+  const sameDayGifts = [
+    {
+      name: 'Flowers',
+      image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Cakes',
+      image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Plants',
+      image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Chocolates',
+      image: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=120&h=120&fit=crop'
+    },
+    {
+      name: 'Personalized',
+      image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=120&h=120&fit=crop'
+    }
+  ];
+
+  // Home & Living Gifts
+  const homeGifts = [
+    {
+      name: 'Home Decor',
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=150&h=100&fit=crop',
+      isLarge: true
+    },
+    {
+      name: 'Photo Frames',
+      image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=150&h=100&fit=crop',
+      isLarge: true
+    },
+    {
+      name: 'Kitchen & Dining',
+      image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=150&h=100&fit=crop',
+      isLarge: true
+    },
+    {
+      name: 'Neon Light Gifts',
+      image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=150&h=100&fit=crop',
+      isLarge: true
+    },
+    {
+      name: 'Home Essentials',
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=150&h=100&fit=crop',
+      isLarge: true
+    },
+    {
+      name: 'Forever Flowers',
+      image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=150&h=100&fit=crop',
+      isLarge: true
+    }
+  ];
+
+  // Birthday Gifts That Wow
+  const birthdayGifts = [
+    {
+      name: 'Cakes',
+      image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&h=200&fit=crop'
+    },
+    {
+      name: 'Flowers',
+      image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=200&h=200&fit=crop'
+    },
+    {
+      name: 'Personalised',
+      image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=200&h=200&fit=crop'
+    },
+    {
+      name: 'Experiences',
+      image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=200&h=200&fit=crop'
+    }
+  ];
+
+  // Popular in Gifting
+  const popularGifting = [
+    {
+      name: 'Get Well Soon',
+      image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=200&h=200&fit=crop'
+    },
+    {
+      name: 'Midnight Delivery',
+      image: 'https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=200&h=200&fit=crop'
+    },
+    {
+      name: 'Just Because',
+      image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=200&h=200&fit=crop'
+    },
+    {
+      name: 'Send Wishes',
+      image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=200&h=200&fit=crop'
+    },
+    {
+      name: 'Send Love',
+      image: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=200&h=200&fit=crop'
+    }
+  ];
+
+  // Occasions
+  const occasions = [
+    {
+      name: 'Birthday',
+      image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=150&h=150&fit=crop'
+    },
+    {
+      name: 'Anniversary',
+      image: 'https://images.unsplash.com/photo-1511376777868-611b54f68947?w=150&h=150&fit=crop'
+    },
+    {
+      name: 'Love N Romance',
+      image: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=150&h=150&fit=crop'
+    },
+    {
+      name: 'Congratulations',
+      image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=150&h=150&fit=crop'
+    }
+  ];
+
+  // Featured Products
+  const featuredProducts = [
     {
       id: 1,
-      name: "shiva",
-      imageUrl: "https://plus.unsplash.com/premium_photo-1689298475447-e867da043066?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEzfHx8ZW58MHx8fHx8",
-      time: "2min",
-      followers: "20 followers",
-      title: "How to make this component more generic and does it look good?",
-      mainImg: "https://plus.unsplash.com/premium_photo-1692439063134-6abb6df786b1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDg1fHx8ZW58MHx8fHx8"
+      name: "Red Roses Bouquet",
+      price: "₹1,299",
+      originalPrice: "₹1,699",
+      rating: 4.8,
+      reviews: 2456,
+      image: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=300&h=300&fit=crop",
+      badge: "Bestseller",
+      discount: "24% OFF"
     },
     {
       id: 2,
-      name: "anisha",
-      imageUrl: "https://plus.unsplash.com/premium_photo-1661395149583-9e52d8f1f831?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDIyfHx8ZW58MHx8fHx8",
-      time: "5min",
-      followers: "219 followers",
-      title: "anisha: How to make this component more generic? omponent more generic and does it look ",
-      mainImg: "https://plus.unsplash.com/premium_photo-1692441526946-3a72c3e3ec2f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDJ8fHxlbnwwfHx8fHw%3D"
+      name: "Chocolate Birthday Cake",
+      price: "₹849",
+      originalPrice: "₹1,099",
+      rating: 4.9,
+      reviews: 1823,
+      image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300&h=300&fit=crop",
+      badge: "Top Rated",
+      discount: "23% OFF"
     },
     {
       id: 3,
-      name: "sanjana",
-      imageUrl: "https://plus.unsplash.com/premium_photo-1692441578349-5d1d81450d5e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDQ1fHx8ZW58MHx8fHx8",
-
-      followers: "5 followers",
-      title: "sanjana: Does this look good? omponent more generic and does it look ",
-      mainImg:"https://plus.unsplash.com/premium_photo-1661423890404-72d55a5b854a?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      name: "Money Plant with Pot",
+      price: "₹599",
+      originalPrice: "₹799",
+      rating: 4.7,
+      reviews: 987,
+      image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&h=300&fit=crop",
+      badge: "New",
+      discount: "25% OFF"
     },
     {
       id: 4,
-      name: "khusbyu",
-      imageUrl: "https://plus.unsplash.com/premium_photo-1692439063134-6abb6df786b1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDg1fHx8ZW58MHx8fHx8",
-
-      followers: "3 followers",
-      title: "khusbu: Does this look good? omponent more generic and does it look ",
-      mainImg:"https://plus.unsplash.com/premium_photo-1692441578458-8195a5edfd50?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDN8fHxlbnwwfHx8fHw%3D"
-    },
+      name: "Personalized Photo Frame",
+      price: "₹999",
+      originalPrice: "₹1,299",
+      rating: 4.6,
+      reviews: 1456,
+      image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=300&h=300&fit=crop",
+      badge: "Custom",
+      discount: "23% OFF"
+    }
   ];
-  return (
-    <>
-      <div className='grid grid-cols-1 h-screen md:grid-cols-2 gap-4 p-4 xl:grid-cols-4  bg-gray-500'>
-        {
-          posts.map((post) => (
-            <Post
-              key={post.id}
-              imageUrl={post.imageUrl}
-              name={post.name}
-              title={post.title}
-              time={post.time}
-              followers={post.followers}
-              mainImg={post.mainImg}
-            />
-          ))
-        }
-      </div>
-    </>
-  )
-}
 
-export default App
+  // Testimonials
+  const testimonials = [
+    {
+      name: "Priya Sharma",
+      location: "Mumbai",
+      content: "Amazing service! The flowers were fresh and delivered exactly on time. My mom loved the surprise!",
+      rating: 5,
+      avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
+    },
+    {
+      name: "Rajesh Kumar",
+      location: "Delhi", 
+      content: "Best cake delivery service. The chocolate cake was absolutely delicious and beautifully decorated!",
+      rating: 5,
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
+    },
+    {
+      name: "Anita Patel",
+      location: "Bangalore",
+      content: "Excellent quality and packaging. The personalized gift was exactly what I wanted!",
+      rating: 5,
+      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
+    }
+  ];
+
+  // Scroll functions for category sliders
+  const scrollLeft = (containerId: string) => {
+    const container = document.getElementById(containerId);
+    if (container) {
+      container.scrollBy({ left: -200, behavior: 'smooth' });
+    }
+  };
+
+  const scrollRight = (containerId: string) => {
+    const container = document.getElementById(containerId);
+    if (container) {
+      container.scrollBy({ left: 200, behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    const heroTimer = setInterval(() => {
+      setCurrentHeroSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+
+    const testimonialTimer = setInterval(() => {
+      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 4000);
+
+    return () => {
+      clearInterval(heroTimer);
+      clearInterval(testimonialTimer);
+    };
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Top Bar */}
+      <div className="bg-pink-600 text-white py-2">
+        <div className="max-w-7xl mx-auto px-4 text-center text-sm">
+          <span className="font-medium">🚚 Same Day Delivery Available | Call: 1800-266-0123</span>
+        </div>
+      </div>
+
+      {/* Header */}
+      <header className="bg-white shadow-sm sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 py-4">
+          {/* Logo */}
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center ">
+              <div className="bg-red-500 text-white flex font-bold text-xl px-3 py-2 rounded">QuickWish 
+                
+              </div>
+              
+            </div>
+            <div className="flex items-center space-x-4">
+              <Heart className="h-6 w-6 text-gray-600" />
+              <div className="relative">
+                <ShoppingBag className="h-6 w-6 text-gray-600" />
+                <span className="absolute -top-2 -right-2 bg-red-600 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+              </div>
+              <Menu className="h-6 w-6 text-gray-600" />
+            </div>
+          </div>
+
+          {/* Search Bar */}
+          <div className="relative mb-4">
+            <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+            <input
+              type="text"
+              placeholder="Search for gifts, cakes, flowers..."
+              className="w-full pl-10 pr-12 py-3 bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400"
+            />
+            <Heart className="absolute right-3 top-3 h-5 w-5 text-gray-400" />
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Carousel */}
+      <section className="relative">
+        <div className="flex overflow-hidden">
+          <div className="w-full flex-shrink-0">
+            <img
+              src={heroSlides[currentHeroSlide].image}
+              alt="Hero"
+              className="w-full h-48 object-cover"
+            />
+            <div className="absolute inset-0 bg-black/30 flex items-end">
+              <div className="p-4 text-white">
+                <h2 className="text-xl font-bold mb-1">{heroSlides[currentHeroSlide].title}</h2>
+                <p className="text-sm opacity-90">{heroSlides[currentHeroSlide].subtitle}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        {/* Slide Indicators */}
+        <div className="absolute bottom-4 right-4 flex space-x-1">
+          {heroSlides.map((_, index) => (
+            <div
+              key={index}
+              className={`w-2 h-2 rounded-full ${currentHeroSlide === index ? 'bg-white' : 'bg-white/50'}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Main Categories */}
+      <section className="bg-white py-4 px-4">
+        <div className="flex space-x-4 overflow-x-auto pb-2">
+          {mainCategories.map((category) => (
+            <div key={category.id} className="flex-shrink-0 text-center">
+              <div className="w-16 h-16 rounded-full overflow-hidden mb-2 mx-auto border-2 border-pink-100">
+                <img 
+                  src={category.image} 
+                  alt={category.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-xs font-medium text-gray-700 block">{category.name}</span>
+            </div>
+          ))}
+          <div className="flex-shrink-0 text-center">
+            <div className="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center mb-2 mx-auto">
+              <span className="text-white text-sm font-bold">FNP</span>
+            </div>
+            <span className="text-xs font-medium text-gray-700 block">More</span>
+          </div>
+        </div>
+      </section>
+
+      {/* For Every Relationship */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-bold text-gray-900">For Every Relationship</h2>
+          <div className="flex space-x-2">
+            <button onClick={() => scrollLeft('relationship-slider')} className="p-1 rounded-full bg-gray-100">
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button onClick={() => scrollRight('relationship-slider')} className="p-1 rounded-full bg-gray-100">
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+        
+        <div id="relationship-slider" className="flex space-x-4 overflow-x-auto pb-2 scrollbar-hide">
+          {relationshipCategories.map((person, index) => (
+            <div key={index} className="flex-shrink-0 text-center w-16">
+              <div className="w-14 h-14 rounded-full overflow-hidden mb-2 mx-auto border-2 border-pink-200">
+                <img 
+                  src={person.image} 
+                  alt={person.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-xs font-medium text-gray-700 block">{person.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Bakery-Fresh Cakes */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-bold text-gray-900">Bakery-Fresh Cakes</h2>
+          <div className="flex space-x-2">
+            <button onClick={() => scrollLeft('cakes-slider')} className="p-1 rounded-full bg-gray-100">
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button onClick={() => scrollRight('cakes-slider')} className="p-1 rounded-full bg-gray-100">
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+        
+        <div id="cakes-slider" className="flex space-x-4 overflow-x-auto pb-2 scrollbar-hide">
+          {cakeCategories.map((cake, index) => (
+            <div key={index} className="flex-shrink-0 text-center w-24">
+              <div className="w-20 h-20 rounded-lg overflow-hidden mb-2 mx-auto">
+                <img 
+                  src={cake.image} 
+                  alt={cake.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-xs font-medium text-gray-700 leading-tight">{cake.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Personalise Your Moments */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-bold text-gray-900">Personalise Your Moments</h2>
+          <div className="flex space-x-2">
+            <button onClick={() => scrollLeft('personalized-slider')} className="p-1 rounded-full bg-gray-100">
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button onClick={() => scrollRight('personalized-slider')} className="p-1 rounded-full bg-gray-100">
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+        
+        <div id="personalized-slider" className="flex space-x-4 overflow-x-auto pb-2 scrollbar-hide">
+          {personalizedGifts.map((gift, index) => (
+            <div key={index} className="flex-shrink-0 text-center w-24">
+              <div className="w-20 h-20 rounded-lg overflow-hidden mb-2 mx-auto">
+                <img 
+                  src={gift.image} 
+                  alt={gift.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-xs font-medium text-gray-700 leading-tight">{gift.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Plants For Every Vibe */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-bold text-gray-900">Plants For Every Vibe</h2>
+          <div className="flex space-x-2">
+            <button onClick={() => scrollLeft('plants-slider')} className="p-1 rounded-full bg-gray-100">
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button onClick={() => scrollRight('plants-slider')} className="p-1 rounded-full bg-gray-100">
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+        
+        <div id="plants-slider" className="flex space-x-4 overflow-x-auto pb-2 scrollbar-hide">
+          {plantCategories.map((plant, index) => (
+            <div key={index} className="flex-shrink-0 text-center w-24">
+              <div className="w-20 h-20 rounded-lg overflow-hidden mb-2 mx-auto">
+                <img 
+                  src={plant.image} 
+                  alt={plant.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-xs font-medium text-gray-700 leading-tight">{plant.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Same Day Surprises */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-bold text-gray-900">Same Day Surprises</h2>
+          <div className="flex space-x-2">
+            <button onClick={() => scrollLeft('sameday-slider')} className="p-1 rounded-full bg-gray-100">
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button onClick={() => scrollRight('sameday-slider')} className="p-1 rounded-full bg-gray-100">
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+        
+        <div id="sameday-slider" className="flex space-x-4 overflow-x-auto pb-2 scrollbar-hide">
+          {sameDayGifts.map((gift, index) => (
+            <div key={index} className="flex-shrink-0 text-center w-24">
+              <div className="w-20 h-20 rounded-lg overflow-hidden mb-2 mx-auto">
+                <img 
+                  src={gift.image} 
+                  alt={gift.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-xs font-medium text-gray-700 leading-tight">{gift.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Home & Living Gifts */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">Home & Living Gifts</h2>
+        <div className="grid grid-cols-3 gap-3 mb-4">
+          {homeGifts.slice(0, 3).map((gift, index) => (
+            <div key={index} className="relative">
+              <img 
+                src={gift.image} 
+                alt={gift.name}
+                className="w-full h-24 object-cover rounded-lg"
+              />
+              <div className="absolute inset-0 bg-black/20 rounded-lg flex items-end">
+                <span className="text-white text-xs font-medium p-2">{gift.name}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="grid grid-cols-3 gap-3">
+          {homeGifts.slice(3).map((gift, index) => (
+            <div key={index} className="relative">
+              <img 
+                src={gift.image} 
+                alt={gift.name}
+                className="w-full h-24 object-cover rounded-lg"
+              />
+              <div className="absolute inset-0 bg-black/20 rounded-lg flex items-end">
+                <span className="text-white text-xs font-medium p-2">{gift.name}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Birthday Gifts That Wow */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">Birthday Gifts That Wow</h2>
+        <div className="grid grid-cols-4 gap-3">
+          {birthdayGifts.map((gift, index) => (
+            <div key={index} className="text-center">
+              <div className="w-full aspect-square rounded-lg overflow-hidden mb-2">
+                <img 
+                  src={gift.image} 
+                  alt={gift.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-sm font-medium text-gray-700">{gift.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Popular in Gifting */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">Popular In Gifting</h2>
+        <div className="flex space-x-3 overflow-x-auto pb-2">
+          {popularGifting.map((item, index) => (
+            <div key={index} className="flex-shrink-0 text-center w-20">
+              <div className="w-16 h-16 rounded-full overflow-hidden mb-2 mx-auto">
+                <img 
+                  src={item.image} 
+                  alt={item.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-xs font-medium text-gray-700 block leading-tight">{item.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Tailored For Your Occasions */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">Tailored For Your Occasions</h2>
+        <div className="grid grid-cols-4 gap-3">
+          {occasions.map((occasion, index) => (
+            <div key={index} className="text-center">
+              <div className="w-full aspect-square rounded-lg overflow-hidden mb-2">
+                <img 
+                  src={occasion.image} 
+                  alt={occasion.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-xs font-medium text-gray-700">{occasion.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">Trending Products</h2>
+        <div className="grid grid-cols-2 gap-4">
+          {featuredProducts.map((product) => (
+            <div key={product.id} className="bg-gray-50 rounded-lg overflow-hidden">
+              <div className="relative">
+                <img 
+                  src={product.image} 
+                  alt={product.name}
+                  className="w-full h-32 object-cover"
+                />
+                <div className="absolute top-2 left-2">
+                  <span className="bg-red-500 text-white px-2 py-1 rounded text-xs font-medium">
+                    {product.badge}
+                  </span>
+                </div>
+                <div className="absolute top-2 right-2">
+                  <span className="bg-green-500 text-white px-2 py-1 rounded text-xs font-medium">
+                    {product.discount}
+                  </span>
+                </div>
+              </div>
+              
+              <div className="p-3">
+                <h3 className="font-medium text-gray-900 text-sm mb-1">{product.name}</h3>
+                
+                <div className="flex items-center mb-2">
+                  <div className="flex items-center">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`h-3 w-3 ${
+                          i < Math.floor(product.rating)
+                            ? 'text-yellow-400 fill-current'
+                            : 'text-gray-300'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-xs text-gray-600 ml-1">({product.reviews})</span>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-lg font-bold text-pink-600">{product.price}</span>
+                    <span className="text-xs text-gray-500 line-through ml-1">{product.originalPrice}</span>
+                  </div>
+                  <button className="bg-red-600 text-white px-3 py-1 rounded text-xs font-medium hover:bg-red-700">
+                    Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Customer Reviews */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">What Our Customers Say</h2>
+        <div className="bg-pink-50 rounded-lg p-4">
+          <div className="flex items-center mb-3">
+            <img
+              src={testimonials[currentTestimonial].avatar}
+              alt={testimonials[currentTestimonial].name}
+              className="w-12 h-12 rounded-full object-cover mr-3"
+            />
+            <div>
+              <div className="font-medium text-gray-900">{testimonials[currentTestimonial].name}</div>
+              <div className="text-sm text-gray-600">{testimonials[currentTestimonial].location}</div>
+            </div>
+          </div>
+          
+          <div className="flex items-center mb-2">
+            {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
+              <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
+            ))}
+          </div>
+          
+          <p className="text-sm text-gray-700 italic">"{testimonials[currentTestimonial].content}"</p>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="bg-white py-6 px-4 mt-2">
+        <div className="grid grid-cols-2 gap-4">
+          <div className="text-center p-4 bg-pink-50 rounded-lg">
+            <Truck className="h-8 w-8 text-pink-500 mx-auto mb-2" />
+            <h3 className="font-medium text-gray-900 mb-1">Same Day Delivery</h3>
+            <p className="text-xs text-gray-600">Available in 400+ cities</p>
+          </div>
+          
+          <div className="text-center p-4 bg-pink-50 rounded-lg">
+            <Clock className="h-8 w-8 text-pink-500 mx-auto mb-2" />
+            <h3 className="font-medium text-gray-900 mb-1">Midnight Delivery</h3>
+            <p className="text-xs text-gray-600">Make it extra special</p>
+          </div>
+          
+          <div className="text-center p-4 bg-pink-50 rounded-lg">
+            <Shield className="h-8 w-8 text-pink-500 mx-auto mb-2" />
+            <h3 className="font-medium text-gray-900 mb-1">100% Safe</h3>
+            <p className="text-xs text-gray-600">Secure payments</p>
+          </div>
+          
+          <div className="text-center p-4 bg-pink-50 rounded-lg">
+            <Award className="h-8 w-8 text-pink-500 mx-auto mb-2" />
+            <h3 className="font-medium text-gray-900 mb-1">Quality Assured</h3>
+            <p className="text-xs text-gray-600">Premium products</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="bg-red-600 text-white py-8 px-4 mt-2">
+        <div className="text-center">
+          <h2 className="text-xl font-bold mb-2">Stay Updated</h2>
+          <p className="text-pink-100 mb-4">Get exclusive offers and gift ideas</p>
+          
+          <div className="flex gap-2 max-w-sm mx-auto">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              className="flex-1 px-3 py-2 rounded text-black"
+            />
+            <button className="bg-white text-red-600 px-4 py-2 rounded font-medium text-sm hover:bg-gray-100">
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-8 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 gap-6 mb-6">
+            <div>
+              <h3 className="text-lg font-bold mb-3 text-pink-400">FNP</h3>
+              <p className="text-gray-400 text-sm mb-4">
+                India's largest gifting platform, spreading happiness since 1994.
+              </p>
+              <div className="flex space-x-3">
+                <div className="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+                  <span className="text-xs font-bold">f</span>
+                </div>
+                <div className="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+                  <span className="text-xs font-bold">t</span>
+                </div>
+                <div className="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+                  <span className="text-xs font-bold">i</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-sm font-semibold mb-3 text-pink-400">Quick Links</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li><a href="#" className="hover:text-white">About Us</a></li>
+                <li><a href="#" className="hover:text-white">Contact</a></li>
+                <li><a href="#" className="hover:text-white">Track Order</a></li>
+                <li><a href="#" className="hover:text-white">Help & FAQ</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-gray-800 pt-4">
+            <div className="flex justify-between items-center">
+              <div className="flex space-x-4 text-xs">
+                <span className="text-gray-400">📞 1800-266-0123</span>
+                <span className="text-gray-400">✉️ care@fnp.com</span>
+              </div>
+              
+              <div className="flex space-x-2">
+                <div className="bg-white px-2 py-1 rounded text-xs text-gray-900 font-bold">VISA</div>
+                <div className="bg-white px-2 py-1 rounded text-xs text-gray-900 font-bold">UPI</div>
+              </div>
+            </div>
+            
+            <div className="text-center text-xs text-gray-400 mt-4">
+              © 2025 FNP. All rights reserved. Made with ❤️ in India
+            </div>
+          </div>
+        </div>
+      </footer>
+
+   
+    </div>
+  );
+};
+
+export default GiftingLandingPage;
